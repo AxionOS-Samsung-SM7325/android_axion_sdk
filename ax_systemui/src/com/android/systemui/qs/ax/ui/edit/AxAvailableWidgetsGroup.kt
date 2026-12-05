@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -55,6 +56,7 @@ internal fun AxAvailableWidgetsGroup(
     val widgetMap = remember(widgets) { widgets.associateBy { it.id } }
     val brightness = widgetMap[AxQsControl.BRIGHTNESS.id]
     val volume = widgetMap[AxQsControl.VOLUME.id]
+    val flashlight = widgetMap[AxQsControl.FLASHLIGHT.id]
     val ringer = widgetMap[AxQsControl.RINGER.id]
     val autoBrightness = widgetMap[AxQsControl.AUTO_BRIGHTNESS.id]
     val volumeMute = widgetMap[AxQsControl.VOLUME_MUTE.id]
@@ -219,6 +221,32 @@ internal fun AxAvailableWidgetsGroup(
                                     )
                                 }
                             }
+                        }
+                    }
+
+                    flashlight?.let { item ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(spacing),
+                        ) {
+                            Row(
+                                modifier = Modifier.weight(1f),
+                                horizontalArrangement = Arrangement.spacedBy(spacing),
+                            ) {
+                                Box(modifier = Modifier.weight(1f)) {
+                                    AxAddItemCell(
+                                        item = item,
+                                        span = item.span,
+                                        rowHeight = itemRowHeight,
+                                        verticalSliderStyle = verticalSliderStyle,
+                                        onVerticalSliderStyleChanged = onVerticalSliderStyleChanged,
+                                        canAdd = canAdd(item.span),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
+                            Spacer(modifier = Modifier.weight(1f))
                         }
                     }
                 }

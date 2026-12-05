@@ -25,6 +25,8 @@
     <string name="ax_qs_quick_panel_left">Quick panel on left side</string>
     <string name="ax_qs_brightness_vertical">Brightness</string>
     <string name="ax_qs_volume_vertical">Volume</string>
+    <string name="ax_qs_flashlight_vertical">Flashlight</string>
+    <string name="ax_qs_flashlight_level">Level %1$d of %2$d</string>
     <string name="ax_qs_auto_brightness">Auto brightness</string>
     <string name="ax_qs_volume_mute">Mute volume</string>
     <string name="ax_qs_media">Media player</string>

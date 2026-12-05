@@ -151,6 +151,10 @@ enum class AxQsControl(
         id = "control:volume_mute",
         spanSpec = AxQsWidgetSpanSpec.fixed(columns = 1, rows = 1),
     ),
+    FLASHLIGHT(
+        id = "control:flashlight",
+        spanSpec = AxQsWidgetSpanSpec.fixed(columns = 1, rows = 2),
+    ),
     RINGER(
         id = "control:ringer",
         spanSpec = AxQsWidgetSpanSpec.fixed(columns = 2, rows = 1),
@@ -210,7 +214,7 @@ enum class AxQsControl(
     }
 
     val isVerticalSlider: Boolean
-        get() = this == BRIGHTNESS || this == VOLUME
+        get() = this == BRIGHTNESS || this == VOLUME || this == FLASHLIGHT
 
     val isSlider: Boolean
         get() = isVerticalSlider

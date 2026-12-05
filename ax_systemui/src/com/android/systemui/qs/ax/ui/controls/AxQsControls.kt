@@ -190,7 +190,8 @@ fun AxQsControlPreview(
     Box(modifier, contentAlignment = Alignment.Center) {
         when (control) {
             AxQsControl.BRIGHTNESS,
-            AxQsControl.VOLUME ->
+            AxQsControl.VOLUME,
+            AxQsControl.FLASHLIGHT ->
                 AxQsSliderPreview(
                     control = control,
                     verticalStyle = verticalSliderStyle,

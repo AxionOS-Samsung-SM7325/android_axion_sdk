@@ -32,6 +32,7 @@ import com.android.systemui.qs.ax.shared.model.AxQsVerticalSliderStyle
 import com.android.systemui.qs.ax.tiles.ringer.RingerSliderTileContent
 import com.android.systemui.qs.ax.ui.controls.AxQsBrightnessButton
 import com.android.systemui.qs.ax.ui.controls.AxQsBrightnessControl
+import com.android.systemui.qs.ax.ui.controls.AxQsFlashlightControl
 import com.android.systemui.qs.ax.ui.controls.AxQsVolumeControl
 import com.android.systemui.qs.ax.ui.controls.AxQsVolumeMuteButton
 import com.android.systemui.qs.ax.ui.controls.axQsControlShape
@@ -76,6 +77,13 @@ internal fun AxLiveControl(
                 AxQsVolumeControl(
                     verticalStyle = verticalSliderStyle,
                     viewModel = volumeSliderViewModel,
+                    interactive = interactive,
+                    modifier = controlModifier,
+                )
+            AxQsControl.FLASHLIGHT ->
+                AxQsFlashlightControl(
+                    verticalStyle = verticalSliderStyle,
+                    entranceProgress = entranceProgress,
                     interactive = interactive,
                     modifier = controlModifier,
                 )

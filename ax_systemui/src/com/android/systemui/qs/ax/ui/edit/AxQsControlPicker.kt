@@ -108,6 +108,7 @@ internal fun AxAvailableControls(
 ) {
     val brightnessLabel = stringResource(R.string.ax_qs_brightness_vertical)
     val volumeLabel = stringResource(R.string.ax_qs_volume_vertical)
+    val flashlightLabel = stringResource(R.string.ax_qs_flashlight_vertical)
     val ringerLabel = stringResource(SysuiR.string.volume_ringer_mode)
     val autoBrightnessLabel = stringResource(R.string.ax_qs_auto_brightness)
     val volumeMuteLabel = stringResource(R.string.ax_qs_volume_mute)
@@ -121,6 +122,7 @@ internal fun AxAvailableControls(
             verticalSliderStyle,
             brightnessLabel,
             volumeLabel,
+            flashlightLabel,
             ringerLabel,
             autoBrightnessLabel,
             volumeMuteLabel,
@@ -131,6 +133,7 @@ internal fun AxAvailableControls(
                 listOf(
                     AxQsControl.BRIGHTNESS to brightnessLabel,
                     AxQsControl.VOLUME to volumeLabel,
+                    AxQsControl.FLASHLIGHT to flashlightLabel,
                     AxQsControl.RINGER to ringerLabel,
                     AxQsControl.AUTO_BRIGHTNESS to autoBrightnessLabel,
                     AxQsControl.VOLUME_MUTE to volumeMuteLabel,

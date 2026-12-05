@@ -483,6 +483,7 @@ constructor(
         return when (slider.control) {
             AxQsControl.BRIGHTNESS -> "${prefix}_brightness_vertical_slider_style"
             AxQsControl.VOLUME -> "${prefix}_volume_vertical_slider_style"
+            AxQsControl.FLASHLIGHT -> "${prefix}_flashlight_vertical_slider_style"
             else -> error("Only vertical slider controls have style settings")
         }
     }
@@ -502,7 +503,8 @@ constructor(
 
         val VERTICAL_SLIDER_KEYS =
             AxQsLayout.entries.flatMap { layout ->
-                listOf(AxQsControl.BRIGHTNESS, AxQsControl.VOLUME).map { control ->
+                listOf(AxQsControl.BRIGHTNESS, AxQsControl.VOLUME, AxQsControl.FLASHLIGHT).map {
+                    control ->
                     AxQsVerticalSliderKey(layout, control)
                 }
             }

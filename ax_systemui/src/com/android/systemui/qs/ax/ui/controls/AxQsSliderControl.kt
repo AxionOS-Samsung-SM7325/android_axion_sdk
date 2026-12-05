@@ -94,6 +94,7 @@ import com.android.systemui.qs.ax.shared.model.AxQsControl
 import com.android.systemui.qs.ax.shared.model.AxQsSpan
 import com.android.systemui.qs.ax.shared.model.AxQsTokens
 import com.android.systemui.qs.ax.shared.model.AxQsVerticalSliderStyle
+import com.android.systemui.qs.ax.tiles.flashlight.LocalAxFlashlightSliderViewModel
 import com.android.systemui.qs.ax.ui.grid.AxQsCellConfig
 import com.android.systemui.qs.ax.ui.grid.LocalAxQsCellConfig
 import com.android.systemui.qs.ax.ui.panels.axQsEntrance
@@ -109,7 +110,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 @Composable
-private fun AxQsSliderControl(
+internal fun AxQsSliderControl(
     verticalStyle: AxQsVerticalSliderStyle = AxQsVerticalSliderStyle.M3_EXPRESSIVE,
     modifier: Modifier = Modifier,
     interceptParentScroll: Boolean = true,
@@ -213,7 +214,7 @@ internal fun axQsSliderTrackHeight(availableHeight: Dp): Dp {
 }
 
 @Composable
-private fun AxQsSlider(
+internal fun AxQsSlider(
     value: Float,
     onValueChange: (Float) -> Unit,
     onValueChangeFinished: (() -> Unit)?,
@@ -295,6 +296,14 @@ internal fun AxQsSliderPreview(
                         interactive = false,
                         sliderHeight = sliderHeight,
                         verticalStyle = verticalStyle,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                AxQsControl.FLASHLIGHT ->
+                    AxFlashlightSlider(
+                        viewModel = LocalAxFlashlightSliderViewModel.current,
+                        sliderHeight = sliderHeight,
+                        verticalStyle = verticalStyle,
+                        interactive = false,
                         modifier = Modifier.fillMaxSize(),
                     )
                 AxQsControl.AUTO_BRIGHTNESS,
